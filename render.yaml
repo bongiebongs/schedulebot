@@ -1,0 +1,26 @@
+databases:
+  - name: schedule-bot-db
+    plan: free
+
+services:
+  - type: web
+    name: schedule-bot
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_CHAT_ID
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false   # set to https://<this-service>.onrender.com after first deploy, then redeploy
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: TRIGGER_SECRET
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: schedule-bot-db
+          property: connectionString
